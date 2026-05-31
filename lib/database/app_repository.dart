@@ -2,12 +2,13 @@ import 'package:flutter_application_3/database/app_database.dart';
 import 'package:flutter_application_3/database/todo.dart';
  
 abstract class AppRepository {
-  // описание методов
   List<Todo> getTodoList();
  
   void addTodo(Todo todo);
  
   void updateTodo(int index, Todo todo);
+ 
+  void updateTodoState(int index, bool isDone);
  
   void deleteTodo(int index);
 }
@@ -29,6 +30,11 @@ class AppRepositoryImpl extends AppRepository {
   @override
   void updateTodo(int index, Todo todo) {
     db.updateTodo(index, todo);
+  }
+ 
+  @override
+  void updateTodoState(int index, bool isDone) {
+    db.updateTodoState(index, isDone);
   }
  
   @override

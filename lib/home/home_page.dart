@@ -24,7 +24,6 @@ class _MyHomePageState extends State<MyHomePage> {
   late final HomeViewModel vm;
   late final AppDatabase db;
  
-  // Инициализироваться - появиться в памяти
   @override
   void initState() {
     super.initState();
@@ -35,7 +34,6 @@ class _MyHomePageState extends State<MyHomePage> {
     vm.getTodoList();
   }
  
-  // Рисует, строит отображение
   @override
   Widget build(BuildContext context) {
     print("Home Page - build");
@@ -50,19 +48,34 @@ class _MyHomePageState extends State<MyHomePage> {
           )
         ],
       ),
-      body: Center(
-        child: ListView.builder(
-          itemCount: vm.todoList.length,
-          itemBuilder: (context, index) {
-            final title = vm.todoList[index].title;
-            return ListTile(
-              title: Text(title),
-              trailing: const Icon(Icons.chevron_right),
-              // По тапу переходим на экран деталей
-              onTap: () => _navigateToDetailPage(index),
-            );
-          },
-        ),
+      body: ListView.builder(
+        itemCount: vm.todoList.length,
+        itemBuilder: (context, index) {
+          final todo = vm.todoList[index];
+          return ListTile(
+            // Чекбокс слева
+            leading: Checkbox(
+              value: todo.isDone,
+              onChanged: (bool? value) {
+                if (value != null) {
+                  vm.updateTodoState(index, value);
+                  setState(() {});
+                }
+              },
+            ),
+            title: Text(
+              todo.title,
+              style: TextStyle(
+                decoration: todo.isDone
+                    ? TextDecoration.lineThrough
+                    : TextDecoration.none,
+                color: todo.isDone ? Colors.grey : null,
+              ),
+            ),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => _navigateToDetailPage(index),
+          );
+        },
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: _navigateToAddPage,
@@ -72,7 +85,6 @@ class _MyHomePageState extends State<MyHomePage> {
     );
   }
  
-  // Уничтожить с памяти, освободить с памяти
   @override
   void dispose() {
     super.dispose();
@@ -94,7 +106,6 @@ class _MyHomePageState extends State<MyHomePage> {
  
   void _navigateToDetailPage(int index) async {
     final todo = vm.todoList[index];
-    // Передаём db, объект задачи и индекс
     final result = await Navigator.push(
       context,
       MaterialPageRoute(
@@ -105,7 +116,6 @@ class _MyHomePageState extends State<MyHomePage> {
         ),
       ),
     );
-    // Обновляем список после редактирования или удаления
     if (result != null) {
       print("Результат: $result");
       setState(() {
@@ -126,4 +136,3 @@ class _MyHomePageState extends State<MyHomePage> {
     );
   }
 }
- 

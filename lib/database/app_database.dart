@@ -11,7 +11,6 @@ class AppDatabase {
     loadTodos();
   }
  
-  // hive -> dart
   void loadTodos() {
     final data = box.get('todos', defaultValue: []);
  
@@ -25,7 +24,6 @@ class AppDatabase {
     }).toList();
   }
  
-  // dart -> hive
   void saveTodos() {
     final data = _todoList.map((todo) {
       return {
@@ -39,26 +37,31 @@ class AppDatabase {
     box.put('todos', data);
   }
  
-  // CRUD operations
- 
-  // CREATE
   void addTodo(Todo todo) {
     _todoList.insert(0, todo);
     saveTodos();
   }
  
-  // READ
   List<Todo> getTodoList() {
     return _todoList;
   }
  
-  // UPDATE
   void updateTodo(int index, Todo todo) {
     _todoList[index] = todo;
     saveTodos();
   }
  
-  // DELETE
+  void updateTodoState(int index, bool isDone) {
+    final todo = _todoList[index];
+    _todoList[index] = Todo(
+      id: todo.id,
+      title: todo.title,
+      isDone: isDone,
+      createdAt: todo.createdAt,
+    );
+    saveTodos();
+  }
+ 
   void deleteTodo(int index) {
     _todoList.removeAt(index);
     saveTodos();

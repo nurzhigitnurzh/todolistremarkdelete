@@ -5,14 +5,14 @@ import 'package:flutter_application_3/database/app_repository.dart';
 import 'package:flutter_application_3/database/todo.dart';
 class AddPage extends StatefulWidget {
   final AppDatabase database;
-  const AddPage({required this.database});
+  const AddPage({super.key, required this.database});
 
   @override
   State<StatefulWidget> createState() => _AddPageState();
 }
 
 class _AddPageState extends State<AddPage> {
-TextEditingController _controller = TextEditingController();
+final TextEditingController _controller = TextEditingController();
 late final AddViewModel vm;
 late final AppDatabase db;
 
